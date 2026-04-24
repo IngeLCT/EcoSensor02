@@ -1,0 +1,16 @@
+Options -Indexes
+
+<Files "config.php">
+  Require all denied
+</Files>
+
+RewriteEngine On
+# Solo POST a ingest*.php
+RewriteCond %{REQUEST_URI} /api/ingest(.*)\.php$ [NC]
+RewriteCond %{REQUEST_METHOD} !POST
+RewriteRule ^ - [F]
+
+# Solo POST a admin.php
+RewriteCond %{REQUEST_URI} /api/admin\.php$ [NC]
+RewriteCond %{REQUEST_METHOD} !POST
+RewriteRule ^ - [F]

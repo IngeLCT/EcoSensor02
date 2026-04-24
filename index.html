@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Mediciones Ambientales</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="LCT_SF.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">Inicio</a> |
+    <a href="grafpart.html">Gráficas Partículas</a> |
+    <a href="grafvocnox.html">Gráficas VOC & NOx</a> |
+    <a href="grafamb.html">Gráficas CO2, Temperatura & Humedad</a> |
+    <a href="upload-graph.html">Graficas del Historial</a>
+  </nav>
+  <hr>
+  <h1>LCT Didacticos</h1><img src="LCT_SF.png" alt="LCT Didácticos" width="90" height="90">
+  <h2>Mediciones Ambientales</h2>
+  <h2 id="ID" class="id-info"></h2>
+
+  <!-- ===== Pollutants: launcher (miniaturas) ===== -->
+  <section class="card-pollutants">
+    <header class="card-head">
+      <h6>Información sobre contaminantes</h6>
+    </header>
+    <p class="card-sub">
+      Para obtener información más detallada sobre los diferentes contaminantes del aire y cómo proteger su salud, haga clic en una imagen
+    </p>
+
+    <div class="thumbs">
+      <button class="thumb" data-key="pm25" aria-label="Abrir PM2.5">
+        <img src="pm.png" alt="PM2.5 overview" width="180" height="100" loading="lazy" decoding="async">
+        <span>PM₂.₅</span>
+      </button>
+
+      <button class="thumb" data-key="co2" aria-label="Abrir CO₂">
+        <img src="co2.png" alt="CO₂ overview" width="180" height="100" loading="lazy" decoding="async">
+        <span>CO₂</span>
+      </button>
+
+      <button class="thumb" data-key="voc" aria-label="Abrir VOC">
+        <img src="voc.png" alt="VOC overview" width="180" height="100" loading="lazy" decoding="async">
+        <span>VOC</span>
+      </button>
+
+      <button class="thumb" data-key="nox" aria-label="Abrir NOx">
+        <img src="nox.png" alt="NOx overview" width="180" height="100" loading="lazy" decoding="async">
+        <span>NOₓ</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== Reusable Modal ===== -->
+  <div class="modal" id="pollutantModal" aria-hidden="true">
+    <div class="modal__overlay" data-close="true"></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="mdlTitle">
+      <header class="modal__header">
+        <h3 id="mdlTitle">Título</h3>
+        <button class="modal__close" aria-label="Cerrar (Esc)" data-close="true">✕</button>
+      </header>
+      <div class="modal__body" id="mdlBody"><!-- se rellena dinámicamente --></div>
+    </div>
+  </div>
+
+  <table id="data-table" class="data-table"></table>
+
+  <section id="T-I-Static" class="ti-static"></section>
+  <section id="time-info" class="time-info"></section>
+
+  <div class="actions">
+    <button id="btn-csv">Descargar CSV</button>
+  </div>
+
+  <!-- Script alerta por inactividasd -->
+  <script src="stale-alert.js"></script>
+  <!-- Script modal -->
+  <script src="modal.js"></script>
+  <!-- Script Obtener datos via hostinger php-->
+  <script src="main.js"></script>
+</body>
+</html>

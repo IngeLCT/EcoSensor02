@@ -1,0 +1,14 @@
+api/config.php
+config.php
+.env
+logs/
+backups/
+*.sql.gz
+*.zip
+*.bin
+firmware/
+api/private/
+node_modules/
+dist/
+.DS_Store
+Thumbs.db

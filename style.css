@@ -1,0 +1,522 @@
+html {
+  font-family: Arial Narrow, Arial, sans-serif;
+  text-align: center;
+}
+h1 {
+  color: rgb(4, 87, 9);
+  font-size: 28px;
+}
+h2{
+  color: rgb(4, 4, 52);
+  text-decoration: underline;
+  font-size: 26px; 
+}
+body {
+  background-color: #cce5dc;
+  padding: 5%;
+}
+
+table {
+  width: 100%;
+}
+
+th, td {
+  font-size: 26px;
+  text-align: center;
+  border: 1px solid black;
+  border-radius: 10px;
+}
+th {
+  background-color: #80ffd4;
+}
+#time-info {
+  font-size: 20px;
+  margin-top: 2px;
+}
+#T-I-Static {
+  font-size: 20px;
+  margin-top: 30px;
+  /* line-height: calc(var(--lh) * 1em);  1.2 * 20px = 24px */
+  margin-bottom: 2px; /* calc(var(--lh) * 1em);   mismo valor que line-height */
+}
+#ID {
+  min-height: 2.2em;
+}
+
+#T-I-Static,
+#time-info {
+  min-height: 3.2em;
+}
+nav{
+  margin-bottom:20px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px 16px;
+}
+
+nav a{
+  margin:0;
+  text-decoration:none;
+  color:#0645AD;
+  font-size:20px;
+  font-weight:bold;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+/* --- Nuevos Estilos para Etiquetas (Labels) --- */
+label {
+    margin-bottom: 8px; /* Añade un poco de espacio debajo de las etiquetas */
+    display: block; /* Asegura que cada label ocupe su propia línea para que el margen funcione */
+    color: #000000;
+    font-size: 22px;
+    font-weight: bold; /* Hace el texto un poco más audaz */
+    text-align: center; /* Centra el texto del label, respetando tu estilo general de centrado */
+}
+
+/* --- Nuevos Estilos para Botones --- */
+button {
+    padding: 12px 25px; /* Aumenta el relleno interno para hacer los botones más grandes */
+    font-size: 19px; /* Hace el texto dentro del botón más grande */
+    border-radius: 8px; /* Le da esquinas más redondeadas */
+    cursor: pointer; /* Indica que es clickeable */
+    background-color: #1a88ff; /* Color azul, puedes cambiarlo */
+    color: white; /* Color del texto del botón */
+    border: none; /* Elimina el borde predeterminado */
+    transition: background-color 0.3s ease; /* Transición suave para el efecto hover */
+    margin: 10px; /* Margen alrededor del botón para separarlo de otros elementos */
+    display: inline-block; /* Permite que los botones se coloquen en la misma línea si hay espacio */
+}
+
+button:hover {
+    background-color: #0056b3; /* Un tono más oscuro al pasar el ratón */
+}
+
+.chart-container {
+    position: relative; /* Importante para que Chart.js gestione correctamente el canvas */
+    width: 90%; /* Ancho del contenedor, ajusta según necesites */
+    max-width: 1200px; /* Un ancho máximo para pantallas muy grandes */
+    height: 600px; /* <--- ¡Esta es la clave! Define la altura de la gráfica */
+    margin: 30px auto; /* Centra el contenedor y le da margen superior/inferior */
+    background-color: #cce5dc; /* Un fondo blanco para la gráfica */
+    /*border: 1px solid #ddd;  Un borde sutil */
+    border-radius: 10px; /* Esquinas ligeramente redondeadas */
+    padding: 20px; /* Relleno interno */
+    /*box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);  Sombra para darle profundidad */
+}
+
+
+/* Asegura que el canvas de la gráfica ocupe todo el espacio de su contenedor */
+#myChart {
+    width: 100% !important; /* Fuerza al canvas a ocupar el 100% del ancho del contenedor */
+    height: 100% !important; /* Fuerza al canvas a ocupar el 100% de la altura del contenedor */
+    display: block; /* Asegura que el canvas se comporte como un bloque */
+}
+
+/* --- Estilos para los Select (Dropdowns) --- */
+/* (Para que se vean bien junto a los labels y botones) */
+select {
+    padding: 8px 12px;
+    font-size: 18px;
+    /*border: 1px solid #ccc;*/
+    border-radius: 5px;
+    margin-top: 5px; /* Espacio entre el label y el select */
+    margin-right: 15px; /* Espacio si hay varios select en la misma línea */
+    min-width: 150px; /* Asegura un ancho mínimo para el select */
+}
+.upload-section{
+    background-color: #cce5dc;
+    padding: 5px;
+    margin: 20px auto; /* Centra estas secciones y les da margen */
+    border-radius: 8px;
+    max-width: 800px; /* Ancho máximo para estas secciones */
+    text-align: center; /* Centra el contenido dentro de estas secciones */
+}
+/* --- Estilos para las secciones de carga y control (para una mejor apariencia general) --- */
+.chart-controls {
+    background-color: #cce5dc;
+    padding: 20px;
+    margin: 20px auto; /* Centra estas secciones y les da margen */
+    border-radius: 8px;
+    /*box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);*/
+    max-width: 800px; /* Ancho máximo para estas secciones */
+    text-align: center; /* Centra el contenido dentro de estas secciones */
+}
+
+/* Estilo para el input de tipo file */
+input[type="file"] {
+    padding: 12px 25px; /* Aumenta el relleno interno para hacer los botones más grandes */
+    font-size: 19px; /* Hace el texto dentro del botón más grande */
+    border-radius: 8px; /* Le da esquinas más redondeadas */
+    color: rgb(0, 0, 0); /* Color del texto del botón */
+    border: none; /* Elimina el borde predeterminado */
+    transition: background-color 0.3s ease; /* Transición suave para el efecto hover */
+    margin: 10px; /* Margen alrededor del botón para separarlo de otros elementos */
+    display: inline-block; /* Permite que los botones se coloquen en la misma línea si hay espacio */
+}
+
+/* Estilo para el mensaje de estado */
+p#statusMessage {
+    margin-top: 15px;
+    font-style: italic;
+    color: #000000;
+    font-size: 22px;
+    min-height: 22px; /* Para mantener el espacio incluso si no hay mensaje */
+}
+
+.chart-container1 {
+  width: 100%;
+  max-width: 1200px;
+  height: 600px; /* O cualquier altura deseada */
+  margin: 30px auto;
+  background-color: #cce5dc;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.double_range_slider_box {
+  width: 100%;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 2em 1em;
+}
+
+.double_range_slider {
+  position: relative;
+  width: 100%;
+  height: 10px;
+  background-color: #dddddd;
+  border-radius: 10px;
+}
+
+.range_track {
+  position: absolute;
+  height: 100%;
+  background-color: #95d564;
+  border-radius: 10px;
+  z-index: 1;
+}
+
+.double_range_slider input[type="range"] {
+  position: absolute;
+  width: 100%;
+  height: 10px;
+  background: none;
+  pointer-events: none;
+  -webkit-appearance: none;
+  top: 0;
+  left: 0;
+  margin: 0;
+  z-index: 2;
+}
+
+input.min {
+  z-index: 3; /* está encima del max */
+}
+
+input::-webkit-slider-thumb {
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  border: 3px solid #cbffa3;
+  background-color: #95d564;
+  pointer-events: auto;
+  -webkit-appearance: none;
+  cursor: pointer;
+  margin-top: -6px; /* ajusta verticalmente el thumb */
+}
+
+input::-moz-range-thumb {
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  border: 3px solid #cbffa3;
+  background-color: #95d564;
+  pointer-events: auto;
+  -moz-appearance: none;
+  cursor: pointer;
+}
+
+.minvalue, .maxvalue {
+  position: absolute;
+  background: #0e5f59;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 1rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.minvalue {
+  bottom: 30px;
+  left: 0%;
+}
+
+.maxvalue {
+  top: 30px;
+  left: 100%;
+}
+.unified-button {
+  padding: 12px 25px;
+  font-size: 19px;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #1a88ff;
+  color: white;
+  border: none;
+  transition: background-color 0.3s ease;
+  margin: 10px;
+  display: inline-block;
+  font-weight: bold;
+  text-align: center;
+}
+
+.unified-button:hover {
+  background-color: #0056b3;
+}
+.data-table-container table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.data-table-container th,
+.data-table-container td {
+  border: 1px solid #444;
+  padding: 8px 12px;
+  font-size: 16px;
+  text-align: center;
+}
+
+.data-table-container th {
+  background-color: #80ffd4;
+  color: #000;
+  font-weight: bold;
+}
+
+#dataTable {
+  margin-top: 64px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  max-height: 520px;        /* altura visible */
+  overflow-y: auto;
+  border: 2px solid #000;
+  border-radius: 10px;
+}
+
+#dataTable table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+#dataTable th, #dataTable td {
+  font-size: 26px;
+  text-align: center;
+  border: 1px solid black;
+  border-radius: 10px;
+  padding: 8px;
+  background-color: #cce5dc;
+}
+
+#dataTable th {
+  background-color: #80ffd4;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+:root{
+  --blue:#80ffd4;
+  --overlay:rgba(0,0,0,.45);
+  --paper:#cce5dc;
+  --shadow:0 3px 10px rgba(0,0,0,.10),
+           0 18px 36px rgba(0,0,0,.15);
+  --radius:14px;
+  --muted:#404040;
+
+  --vh-gutter: 4vh;        /* margen superior e inferior del modal */
+  --modal-maxw: 1400px;    /* ancho máximo del modal */
+}
+*{box-sizing:border-box}
+
+body{
+  font-family: Arial Narrow, Arial, sans-serif;
+  line-height:1.45;
+  margin:0;
+  padding:24px;
+}
+
+/* Card launcher */
+.card-pollutants{
+  background:var(--paper);
+  border-radius:var(--radius);
+  border: 2px solid rgba(31,113,184,.35);  
+  box-shadow:var(--shadow);
+  padding:18px 22px 26px;
+  margin-bottom: 24px;
+}
+.card-head h6{
+  margin:0;color:#000000;
+  font-size:26px;
+  text-align:center;
+}
+.card-sub{
+  color:#000000;
+  margin:12px 0 18px;
+  font-size: 20px;
+  text-align:center;
+}
+
+/* Thumbs grid */
+.thumbs{
+  display:grid; gap:26px; grid-template-columns:repeat(4, minmax(140px, 1fr));
+  justify-items:center; align-items:start;
+}
+@media (max-width:960px){ .thumbs{grid-template-columns:repeat(2, minmax(160px, 1fr));} }
+@media (max-width:520px){ .thumbs{grid-template-columns:1fr;} }
+
+.thumb{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  padding:0;
+  margin:0;
+  font:inherit;
+  color:inherit;
+}
+.thumb img{
+  width:180px; height:100px; max-width:100%; object-fit:cover; display:block;
+  border-radius:10px; background:#cce5dc; box-shadow:0 3px 10px rgba(0,0,0,.12);
+  transition:transform .13s ease, box-shadow .13s ease;
+}
+.thumb:hover img{ transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.18) }
+.thumb span{ margin-top:4px; color:#0f2741; font-weight:700 }
+
+/* Modal */
+.modal{
+  position: fixed;
+  inset: 0;
+  display: none;        /* ← clave */
+}
+.modal.is-open{
+  display: block;
+}
+/* El velo oscuro va DETRÁS del cuadro */
+.modal__overlay{
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.35);   /* usa el valor que quieras */
+  z-index: 0;                    /* <- debajo */
+}
+.modal__dialog{
+  width: min(96vw, var(--modal-maxw));
+  height: calc(100vh - (var(--vh-gutter) * 2));
+  margin: var(--vh-gutter) auto;
+  border-radius: 14px;
+  background:var(--paper);
+  display: flex;
+  flex-direction: column;  /* header fijo + body flexible */
+  overflow: hidden;
+  box-shadow:0 18px 60px rgba(0,0,0,.25);
+  font-size: clamp(14px, 1.1vmin + 0.2rem, 18px); /* ← escala por ancho/alto */
+  position: relative;
+  z-index: 1;                    /* <- encima */
+  background: #cce5dc;              /* por si acaso */
+}
+.modal__header{
+  background:var(--blue); 
+  color:#000000; 
+  padding:.9rem 1.1rem;
+  display:flex; 
+  align-items:center; 
+  justify-content:space-between;
+}
+.modal__header h3{
+  margin:0; 
+  font-size: 1.75vw; 
+  font-weight: bold;
+}
+.modal__close{
+  border:0;
+  background:transparent;
+  color:#000000;
+  font-size: 1.75vw; 
+  font-weight: bold;
+  cursor:pointer;
+}
+
+/* Body ocupa todo el alto restante y contiene el layout de dos columnas */
+.modal__body{
+  flex:1; 
+  min-height:0; 
+  padding:1.1rem 1.2rem 1.4rem;
+  overflow-y: auto;              /* ← aquí aparece el scroll cuando se necesita */
+  -webkit-overflow-scrolling: touch; /* suave en móviles */
+  overscroll-behavior: contain;  /* evita hacer scroll al fondo de página */
+}
+
+/* Dos columnas dentro del modal */
+.mdl-cols{
+  display:grid; 
+  grid-template-columns:1.05fr 1fr; 
+  gap:1.2rem; 
+  height:100%;
+  min-height: 0;
+}
+@media (max-width:860px){
+  .modal__body{ overflow:auto; }              /* en móvil sí permitimos scroll */
+  .mdl-cols{ grid-template-columns:1fr; }
+}
+
+/* Columna de texto alineada a la izquierda */
+.col--text{ text-align:left; }
+.col--text h4{ margin:.2rem 0 .6rem; font-size: 1.75vw; }
+.col--text h5{ margin:.6rem 0;  font-size: 1.25vw; line-height: 1.5; }
+.col--text ul{ margin:.4rem 0 0 1.1rem; }
+.col--text li{ margin:.45rem 0; font-size: 1.25vw; line-height: 1.5; }/* <-- fix del typo */
+
+/* La columna de media se estira y la tarjeta ocupa todo el alto disponible */
+.col--media{
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+}
+
+.img-card{
+  display:grid;
+  grid-template-rows: minmax(0, 1fr) auto; /* fila flexible + caption */
+  flex:1;                /* <- ocupa el alto disponible en la columna */
+  min-height:0;          /* <- permite encoger sin desbordar */
+  overflow:hidden;
+  border-radius:10px;
+  background:#cce5dc;
+}
+
+/* La imagen llena su fila sin desbordar; se adapta al hueco */
+.img-card img{
+  width:100%;
+  height:100%;
+  max-height:100%;
+  object-fit:contain;     /* no recorta, mantiene proporción */
+  place-self: center stretch; /* asegura estirado en grid */
+}
+
+/* El caption siempre entra y queda visible */
+.img-card figcaption{
+  padding:.35rem .6rem;
+  font-size: 18px;
+  color:#404040;
+  background:#cce5dc;        /* opcional, mejora legibilidad */
+  overflow-wrap:anywhere; /* evita desbordes por URLs */
+}
+
