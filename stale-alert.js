@@ -67,7 +67,7 @@
 
       const span = document.createElement('span');
       span.id = 'stale-alert-text';
-      span.textContent = `Sin actualizaciones en los últimos ${thresholdMin} minutos.`;
+      span.textContent = 'Estas viendo una version Demo de la Aplicacion de EcoSensor';
       banner.appendChild(span);
 
       const btn = document.createElement('button');
@@ -79,10 +79,8 @@
       document.body.appendChild(banner);
     } else {
       const span = document.getElementById('stale-alert-text');
-      if (span) span.textContent = `Sin actualizaciones en los últimos ${thresholdMin} minutos (≈${mins} min).`;
+      if (span) span.textContent = 'Estas viendo una version Demo de la Aplicacion de EcoSensor en Tiempo Real';
     }
-
-    try { alert(`Aviso: No se han recibido actualizaciones en ${thresholdMin} minutos.`); } catch (_) {}
   }
 
   function clearAlert() {
