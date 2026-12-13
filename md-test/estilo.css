@@ -1,0 +1,13 @@
+* { box-sizing: border-box }
+body { margin: auto; max-width: 1160px; padding: 4vw; background: #f1f6f7; color: #102337; font: 1rem/1.5 system-ui, sans-serif }
+a { color: #086760; text-underline-offset: .2em }
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; margin: .45em 0 }
+h2 { font-size: 1.2rem; margin: 0 }
+main { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 305px),1fr)); gap: 18px; margin-top: 2rem }
+article { background: white; border: 1px solid #d3e2e3; border-radius: 16px; padding: 20px; min-width: 0; display: flex; flex-direction: column }
+article:only-child { width: min(100%,682px) }
+code { overflow-wrap: anywhere; margin-bottom: 1rem; color: #415773 }
+.preview { display: grid; gap: 10px; margin-top: auto }
+img, video { width: 100%; aspect-ratio: 16/9; border-radius: 8px; background: #102337 }
+button { background: #086760; color: white; border: none; padding: .65rem; border-radius: 8px; font: inherit; cursor: pointer }
+output { white-space: pre-line; font-size: .9rem; margin-top: 12px; color: #245555 }
